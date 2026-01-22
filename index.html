@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Название Автора - Писатель</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">Автор</div>
+            <ul class="nav-menu">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#books">Книги</a></li>
+                <li><a href="#about">Об авторе</a></li>
+                <li><a href="#reviews">Отзывы</a></li>
+                <li><a href="admin.html" class="admin-link">Админ-панель</a></li>
+            </ul>
+            <button class="nav-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Блок обложка с описанием автора -->
+    <section id="home" class="hero">
+        <div class="hero-background"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-image">
+                    <div class="author-photo">
+                        <img src="https://via.placeholder.com/400x500/8B7355/FFFFFF?text=Автор" alt="Фото автора">
+                    </div>
+                </div>
+                <div class="hero-text">
+                    <h1 class="hero-title">Имя Автора</h1>
+                    <p class="hero-subtitle">Писатель, автор бестселлеров</p>
+                    <p class="hero-description">
+                        Добро пожаловать в мир моих произведений! Я создаю истории, которые трогают сердца 
+                        и заставляют задуматься. Мои книги — это путешествие в мир эмоций, приключений и 
+                        глубоких размышлений о жизни.
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">15+</span>
+                            <span class="stat-label">Книг</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">100K+</span>
+                            <span class="stat-label">Читателей</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">4.8</span>
+                            <span class="stat-label">Рейтинг</span>
+                        </div>
+                    </div>
+                    <div class="hero-buttons">
+                        <a href="#books" class="btn btn-primary">Мои книги</a>
+                        <a href="#about" class="btn btn-secondary">Узнать больше</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок книги с каруселью -->
+    <section id="books" class="books-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Мои книги</h2>
+                <p class="section-subtitle">Откройте для себя мир моих произведений</p>
+            </div>
+            <div class="books-carousel-wrapper">
+                <button class="carousel-btn carousel-btn-prev" aria-label="Предыдущая книга">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 18l-6-6 6-6"/>
+                    </svg>
+                </button>
+                <div class="books-carousel">
+                    <div class="books-track">
+                        <div class="book-card">
+                            <div class="book-cover">
+                                <img src="https://via.placeholder.com/300x450/6B5B73/FFFFFF?text=Книга+1" alt="Обложка книги 1">
+                            </div>
+                            <div class="book-info">
+                                <h3 class="book-title">Название книги 1</h3>
+                                <p class="book-genre">Роман</p>
+                                <p class="book-description">Захватывающая история о любви, предательстве и поиске себя в современном мире.</p>
+                                <div class="book-rating">
+                                    <span class="stars">★★★★★</span>
+                                    <span class="rating-text">4.9</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="book-card">
+                            <div class="book-cover">
+                                <img src="https://via.placeholder.com/300x450/8B6F47/FFFFFF?text=Книга+2" alt="Обложка книги 2">
+                            </div>
+                            <div class="book-info">
+                                <h3 class="book-title">Название книги 2</h3>
+                                <p class="book-genre">Детектив</p>
+                                <p class="book-description">Загадочное преступление, запутанные улики и неожиданная развязка.</p>
+                                <div class="book-rating">
+                                    <span class="stars">★★★★☆</span>
+                                    <span class="rating-text">4.7</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="book-card">
+                            <div class="book-cover">
+                                <img src="https://via.placeholder.com/300x450/5A7D7A/FFFFFF?text=Книга+3" alt="Обложка книги 3">
+                            </div>
+                            <div class="book-info">
+                                <h3 class="book-title">Название книги 3</h3>
+                                <p class="book-genre">Фантастика</p>
+                                <p class="book-description">Путешествие в альтернативную реальность, где возможно всё.</p>
+                                <div class="book-rating">
+                                    <span class="stars">★★★★★</span>
+                                    <span class="rating-text">4.8</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="book-card">
+                            <div class="book-cover">
+                                <img src="https://via.placeholder.com/300x450/9B6B5A/FFFFFF?text=Книга+4" alt="Обложка книги 4">
+                            </div>
+                            <div class="book-info">
+                                <h3 class="book-title">Название книги 4</h3>
+                                <p class="book-genre">Драма</p>
+                                <p class="book-description">Эмоциональная история о человеческих отношениях и жизненных выборах.</p>
+                                <div class="book-rating">
+                                    <span class="stars">★★★★☆</span>
+                                    <span class="rating-text">4.6</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="book-card">
+                            <div class="book-cover">
+                                <img src="https://via.placeholder.com/300x450/7A6B8B/FFFFFF?text=Книга+5" alt="Обложка книги 5">
+                            </div>
+                            <div class="book-info">
+                                <h3 class="book-title">Название книги 5</h3>
+                                <p class="book-genre">Приключения</p>
+                                <p class="book-description">Невероятное путешествие героя через опасности и испытания.</p>
+                                <div class="book-rating">
+                                    <span class="stars">★★★★★</span>
+                                    <span class="rating-text">4.9</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="book-card">
+                            <div class="book-cover">
+                                <img src="https://via.placeholder.com/300x450/6B8B7A/FFFFFF?text=Книга+6" alt="Обложка книги 6">
+                            </div>
+                            <div class="book-info">
+                                <h3 class="book-title">Название книги 6</h3>
+                                <p class="book-genre">Исторический роман</p>
+                                <p class="book-description">Погружение в прошлое, где история оживает на страницах.</p>
+                                <div class="book-rating">
+                                    <span class="stars">★★★★☆</span>
+                                    <span class="rating-text">4.7</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-btn carousel-btn-next" aria-label="Следующая книга">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 18l6-6-6-6"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="carousel-dots"></div>
+        </div>
+    </section>
+
+    <!-- Блок об авторе -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://via.placeholder.com/500x600/8B7355/FFFFFF?text=Автор" alt="Фото автора">
+                </div>
+                <div class="about-text">
+                    <h2 class="section-title">Об авторе</h2>
+                    <div class="about-description">
+                        <p>
+                            Меня зовут [Имя Автора], и я писатель с более чем [X] летним опытом создания 
+                            литературных произведений. Моя страсть к писательству началась в детстве, 
+                            когда я впервые открыл для себя магию слов и их способность переносить 
+                            читателя в другие миры.
+                        </p>
+                        <p>
+                            За годы творчества я создал множество произведений в различных жанрах: 
+                            от романтических романов до захватывающих детективов, от фантастических 
+                            приключений до глубоких психологических драм. Каждая моя книга — это 
+                            частичка моей души, история, которую я хочу рассказать миру.
+                        </p>
+                        <p>
+                            Мои произведения получили признание читателей и критиков, некоторые из них 
+                            стали бестселлерами и были переведены на несколько языков. Я верю, что 
+                            хорошая книга может изменить жизнь человека, и стремлюсь создавать именно 
+                            такие произведения.
+                        </p>
+                    </div>
+                    <div class="about-achievements">
+                        <div class="achievement-item">
+                            <h3>Литературные награды</h3>
+                            <p>Лауреат премии "Лучший автор года"</p>
+                        </div>
+                        <div class="achievement-item">
+                            <h3>Образование</h3>
+                            <p>Выпускник Литературного института</p>
+                        </div>
+                        <div class="achievement-item">
+                            <h3>Опыт</h3>
+                            <p>Более 15 лет в литературе</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок отзывы читателей -->
+    <section id="reviews" class="reviews-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Отзывы читателей</h2>
+                <p class="section-subtitle">Что говорят о моих книгах</p>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-avatar">
+                            <img src="https://via.placeholder.com/60x60/8B7355/FFFFFF?text=А" alt="Анна">
+                        </div>
+                        <div class="reviewer-info">
+                            <h4 class="reviewer-name">Анна Петрова</h4>
+                            <p class="reviewer-location">Москва</p>
+                        </div>
+                        <div class="review-rating">
+                            <span class="stars">★★★★★</span>
+                        </div>
+                    </div>
+                    <p class="review-text">
+                        "Невероятно трогательная история! Читала на одном дыхании. Автору удалось 
+                        создать живых, настоящих персонажей, с которыми не хочется расставаться. 
+                        Рекомендую всем!"
+                    </p>
+                    <p class="review-book">— О книге "Название книги 1"</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-avatar">
+                            <img src="https://via.placeholder.com/60x60/6B5B73/FFFFFF?text=М" alt="Михаил">
+                        </div>
+                        <div class="reviewer-info">
+                            <h4 class="reviewer-name">Михаил Соколов</h4>
+                            <p class="reviewer-location">Санкт-Петербург</p>
+                        </div>
+                        <div class="review-rating">
+                            <span class="stars">★★★★★</span>
+                        </div>
+                    </div>
+                    <p class="review-text">
+                        "Отличный детектив с неожиданной развязкой! Сюжет держит в напряжении до 
+                        последней страницы. Уже прочитал все книги автора и жду новых произведений."
+                    </p>
+                    <p class="review-book">— О книге "Название книги 2"</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-avatar">
+                            <img src="https://via.placeholder.com/60x60/8B6F47/FFFFFF?text=Е" alt="Елена">
+                        </div>
+                        <div class="reviewer-info">
+                            <h4 class="reviewer-name">Елена Волкова</h4>
+                            <p class="reviewer-location">Екатеринбург</p>
+                        </div>
+                        <div class="review-rating">
+                            <span class="stars">★★★★☆</span>
+                        </div>
+                    </div>
+                    <p class="review-text">
+                        "Фантастический мир, созданный автором, просто завораживает! Оригинальный 
+                        сюжет, интересные персонажи и прекрасный язык. Обязательно прочитаю ещё!"
+                    </p>
+                    <p class="review-book">— О книге "Название книги 3"</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-avatar">
+                            <img src="https://via.placeholder.com/60x60/5A7D7A/FFFFFF?text=Д" alt="Дмитрий">
+                        </div>
+                        <div class="reviewer-info">
+                            <h4 class="reviewer-name">Дмитрий Иванов</h4>
+                            <p class="reviewer-location">Новосибирск</p>
+                        </div>
+                        <div class="review-rating">
+                            <span class="stars">★★★★★</span>
+                        </div>
+                    </div>
+                    <p class="review-text">
+                        "Глубокая и эмоциональная драма. Книга заставила задуматься о многих вещах. 
+                        Автор мастерски передаёт чувства и переживания героев. Всем рекомендую!"
+                    </p>
+                    <p class="review-book">— О книге "Название книги 4"</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-avatar">
+                            <img src="https://via.placeholder.com/60x60/9B6B5A/FFFFFF?text=С" alt="София">
+                        </div>
+                        <div class="reviewer-info">
+                            <h4 class="reviewer-name">София Морозова</h4>
+                            <p class="reviewer-location">Казань</p>
+                        </div>
+                        <div class="review-rating">
+                            <span class="stars">★★★★★</span>
+                        </div>
+                    </div>
+                    <p class="review-text">
+                        "Приключенческий роман на высшем уровне! Динамичный сюжет, яркие персонажи 
+                        и захватывающие события. Не могла оторваться!"
+                    </p>
+                    <p class="review-book">— О книге "Название книги 5"</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-avatar">
+                            <img src="https://via.placeholder.com/60x60/7A6B8B/FFFFFF?text=А" alt="Алексей">
+                        </div>
+                        <div class="reviewer-info">
+                            <h4 class="reviewer-name">Алексей Кузнецов</h4>
+                            <p class="reviewer-location">Краснодар</p>
+                        </div>
+                        <div class="review-rating">
+                            <span class="stars">★★★★☆</span>
+                        </div>
+                    </div>
+                    <p class="review-text">
+                        "Исторический роман, который переносит в другую эпоху. Отличное знание 
+                        исторических деталей и прекрасный слог. Очень понравилось!"
+                    </p>
+                    <p class="review-book">— О книге "Название книги 6"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>Email: author@example.com</p>
+                    <p>Телефон: +7 (XXX) XXX-XX-XX</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Социальные сети</h3>
+                    <div class="social-links">
+                        <a href="#" aria-label="ВКонтакте">VK</a>
+                        <a href="#" aria-label="Telegram">TG</a>
+                        <a href="#" aria-label="Instagram">IG</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Подписка</h3>
+                    <p>Подпишитесь на новости о новых книгах</p>
+                    <form class="subscribe-form">
+                        <input type="email" placeholder="Ваш email" required>
+                        <button type="submit" class="btn btn-primary">Подписаться</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 [Имя Автора]. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

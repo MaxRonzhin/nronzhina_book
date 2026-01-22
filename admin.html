@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель - Управление сайтом</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Боковая панель навигации -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>Админ-панель</h1>
+                <a href="index.html" class="back-link">← На сайт</a>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-section="author">
+                    <span>👤</span> Об авторе
+                </button>
+                <button class="nav-btn" data-section="books">
+                    <span>📚</span> Книги
+                </button>
+                <button class="nav-btn" data-section="reviews">
+                    <span>💬</span> Отзывы
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary" id="exportBtn">Экспорт данных</button>
+                <button class="btn btn-secondary" id="importBtn">Импорт данных</button>
+                <input type="file" id="importFile" accept=".json" style="display: none;">
+            </div>
+        </aside>
+
+        <!-- Основной контент -->
+        <main class="admin-main">
+            <!-- Секция: Об авторе -->
+            <section id="author-section" class="admin-section active">
+                <div class="section-header">
+                    <h2>Редактирование информации об авторе</h2>
+                    <p>Обновите информацию о писателе на главной странице</p>
+                </div>
+                <form id="author-form" class="admin-form">
+                    <div class="form-group">
+                        <label for="author-name">Имя автора</label>
+                        <input type="text" id="author-name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="author-subtitle">Подзаголовок</label>
+                        <input type="text" id="author-subtitle" name="subtitle" placeholder="Писатель, автор бестселлеров">
+                    </div>
+                    <div class="form-group">
+                        <label for="author-description">Описание</label>
+                        <textarea id="author-description" name="description" rows="6" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="author-photo">URL фото автора</label>
+                        <input type="url" id="author-photo" name="photo" placeholder="https://example.com/photo.jpg">
+                        <small>Или используйте placeholder: https://via.placeholder.com/400x500</small>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="author-books-count">Количество книг</label>
+                            <input type="number" id="author-books-count" name="booksCount" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="author-readers-count">Количество читателей</label>
+                            <input type="number" id="author-readers-count" name="readersCount" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="author-rating">Рейтинг</label>
+                            <input type="number" id="author-rating" name="rating" step="0.1" min="0" max="5">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="author-bio">Биография (блок "Об авторе")</label>
+                        <textarea id="author-bio" name="bio" rows="8" required></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="author-achievement-1-title">Достижение 1 - Заголовок</label>
+                            <input type="text" id="author-achievement-1-title" name="achievement1Title">
+                        </div>
+                        <div class="form-group">
+                            <label for="author-achievement-1-text">Достижение 1 - Текст</label>
+                            <input type="text" id="author-achievement-1-text" name="achievement1Text">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="author-achievement-2-title">Достижение 2 - Заголовок</label>
+                            <input type="text" id="author-achievement-2-title" name="achievement2Title">
+                        </div>
+                        <div class="form-group">
+                            <label for="author-achievement-2-text">Достижение 2 - Текст</label>
+                            <input type="text" id="author-achievement-2-text" name="achievement2Text">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="author-achievement-3-title">Достижение 3 - Заголовок</label>
+                            <input type="text" id="author-achievement-3-title" name="achievement3Title">
+                        </div>
+                        <div class="form-group">
+                            <label for="author-achievement-3-text">Достижение 3 - Текст</label>
+                            <input type="text" id="author-achievement-3-text" name="achievement3Text">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="author-email">Email</label>
+                        <input type="email" id="author-email" name="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="author-phone">Телефон</label>
+                        <input type="tel" id="author-phone" name="phone">
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+                        <button type="button" class="btn btn-secondary" id="reset-author">Сбросить</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Секция: Книги -->
+            <section id="books-section" class="admin-section">
+                <div class="section-header">
+                    <h2>Управление книгами</h2>
+                    <button class="btn btn-primary" id="add-book-btn">+ Добавить книгу</button>
+                </div>
+                <div id="books-list" class="items-list">
+                    <!-- Список книг будет загружен динамически -->
+                </div>
+            </section>
+
+            <!-- Секция: Отзывы -->
+            <section id="reviews-section" class="admin-section">
+                <div class="section-header">
+                    <h2>Управление отзывами</h2>
+                    <button class="btn btn-primary" id="add-review-btn">+ Добавить отзыв</button>
+                </div>
+                <div id="reviews-list" class="items-list">
+                    <!-- Список отзывов будет загружен динамически -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Модальное окно для книги -->
+    <div id="book-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="book-modal-title">Добавить книгу</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="book-form" class="admin-form">
+                <input type="hidden" id="book-id" name="id">
+                <div class="form-group">
+                    <label for="book-title">Название книги</label>
+                    <input type="text" id="book-title" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="book-genre">Жанр</label>
+                    <input type="text" id="book-genre" name="genre" required>
+                </div>
+                <div class="form-group">
+                    <label for="book-description">Описание</label>
+                    <textarea id="book-description" name="description" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="book-cover">URL обложки</label>
+                    <input type="url" id="book-cover" name="cover" placeholder="https://example.com/cover.jpg" required>
+                    <small>Или используйте placeholder: https://via.placeholder.com/300x450</small>
+                </div>
+                <div class="form-group">
+                    <label for="book-rating">Рейтинг</label>
+                    <input type="number" id="book-rating" name="rating" step="0.1" min="0" max="5" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                    <button type="button" class="btn btn-secondary modal-close">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно для отзыва -->
+    <div id="review-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="review-modal-title">Добавить отзыв</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="review-form" class="admin-form">
+                <input type="hidden" id="review-id" name="id">
+                <div class="form-group">
+                    <label for="review-name">Имя читателя</label>
+                    <input type="text" id="review-name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="review-location">Город</label>
+                    <input type="text" id="review-location" name="location" required>
+                </div>
+                <div class="form-group">
+                    <label for="review-avatar">URL аватара</label>
+                    <input type="url" id="review-avatar" name="avatar" placeholder="https://example.com/avatar.jpg">
+                    <small>Или используйте placeholder: https://via.placeholder.com/60x60</small>
+                </div>
+                <div class="form-group">
+                    <label for="review-rating">Рейтинг (1-5)</label>
+                    <input type="number" id="review-rating" name="rating" min="1" max="5" required>
+                </div>
+                <div class="form-group">
+                    <label for="review-text">Текст отзыва</label>
+                    <textarea id="review-text" name="text" rows="5" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="review-book">О какой книге отзыв</label>
+                    <input type="text" id="review-book" name="book" placeholder="Название книги">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                    <button type="button" class="btn btn-secondary modal-close">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
