@@ -1,6 +1,6 @@
 # Лендинг для писателя
 
-Полноценный современный сайт-лендинг для писателя с красивым дизайном и адаптивной версткой.
+Полноценный современный сайт-лендинг для писателя с красивым дизайном, адаптивной версткой и базой данных PostgreSQL.
 
 ## Особенности
 
@@ -9,6 +9,8 @@
 - ✅ **Блок об авторе** - Подробная информация о писателе и его достижениях
 - ✅ **Блок отзывы** - Отзывы читателей с рейтингами
 - ✅ **Админ-панель** - Полноценное управление контентом сайта
+- ✅ **PostgreSQL база данных** - Надежное хранение данных
+- ✅ **REST API** - Полноценный бэкенд на Python (FastAPI)
 - ✅ **Адаптивный дизайн** - Отлично выглядит на всех устройствах
 - ✅ **Плавная анимация** - Элементы появляются при прокрутке
 - ✅ **Интерактивная карусель** - Поддержка свайпов и скролла колесиком мыши
@@ -17,26 +19,91 @@
 
 ```
 nronzhina_book/
-├── index.html      # Основная HTML структура
-├── styles.css      # Стили и дизайн
-├── script.js       # JavaScript для интерактивности
-├── admin.html      # Админ-панель
-├── admin.css       # Стили админ-панели
-├── admin.js        # JavaScript админ-панели
-└── README.md       # Документация
+├── index.html          # Основная HTML структура
+├── styles.css          # Стили и дизайн
+├── script.js           # JavaScript для интерактивности
+├── api.js              # API клиент для работы с сервером
+├── admin.html          # Админ-панель
+├── admin.css           # Стили админ-панели
+├── admin.js            # JavaScript админ-панели
+├── server.js           # Express сервер
+├── package.json        # Зависимости Node.js
+├── db/
+│   ├── database.js     # Подключение к PostgreSQL
+│   └── schema.sql      # Схема базы данных
+├── routes/
+│   ├── author.js       # API роуты для автора
+│   ├── books.js        # API роуты для книг
+│   └── reviews.js      # API роуты для отзывов
+├── scripts/
+│   └── init-db.js      # Скрипт инициализации БД
+└── README.md           # Документация
 ```
 
-## Использование
+## Установка и запуск
 
-1. Откройте `index.html` в браузере
-2. Или используйте локальный сервер:
-   ```bash
-   # Python
-   python -m http.server 8000
-   
-   # Node.js
-   npx serve
+### Требования
+
+- Python 3.10+
+- PostgreSQL (версия 12 или выше)
+- pip / pipenv / poetry
+
+### Шаг 1: Установка Python-зависимостей
+
+```bash
+pip install -r requirements.txt
+```
+
+### Шаг 2: Настройка базы данных PostgreSQL
+
+1. Установите и запустите PostgreSQL
+2. Создайте базу данных:
+   ```sql
+   CREATE DATABASE author_landing;
    ```
+
+3. Создайте файл `.env` в корне проекта (скопируйте из `.env.example`):
+   ```env
+   DB_HOST=localhost
+   DB_PORT=5432
+   DB_NAME=author_landing
+   DB_USER=postgres
+   DB_PASSWORD=your_password
+   PORT=3000
+   CORS_ORIGIN=http://localhost:8000
+   ```
+
+4. Инициализируйте схему базы данных (можно тем же SQL-скриптом `db/schema.sql`):
+   ```bash
+   # вариант 1 — через psql
+   psql -U postgres -d author_landing -f db/schema.sql
+
+   # вариант 2 — вручную выполните содержимое schema.sql в вашей БД
+   ```
+
+### Шаг 3: Запуск Python-сервера (FastAPI)
+
+```bash
+uvicorn backend.main:app --reload --port 3000
+```
+
+Сервер API будет доступен на `http://localhost:3000`
+
+### Шаг 4: Запуск фронтенда
+
+Откройте `index.html` в браузере или используйте локальный сервер:
+
+```bash
+# Python
+python -m http.server 8000
+
+# Node.js
+npx serve -p 8000
+```
+
+Фронтенд будет доступен на `http://localhost:8000`
+
+**Важно:** Убедитесь, что сервер API запущен перед использованием админ-панели!
 
 ## Админ-панель
 
@@ -71,10 +138,25 @@ nronzhina_book/
 
 ### Хранение данных
 
-Все данные сохраняются в `localStorage` браузера, что означает:
-- Данные сохраняются между сессиями
-- Данные привязаны к домену (локально - к файлу)
-- Для переноса данных используйте функцию экспорта/импорта
+Все данные сохраняются в базе данных PostgreSQL:
+- Надежное хранение данных
+- Масштабируемость
+- Возможность резервного копирования
+- Поддержка множественных пользователей
+
+### API Endpoints
+
+- `GET /api/author` - Получить информацию об авторе
+- `POST /api/author` - Создать/обновить информацию об авторе
+- `GET /api/books` - Получить все книги
+- `POST /api/books` - Создать книгу
+- `PUT /api/books/:id` - Обновить книгу
+- `DELETE /api/books/:id` - Удалить книгу
+- `GET /api/reviews` - Получить все отзывы
+- `POST /api/reviews` - Создать отзыв
+- `PUT /api/reviews/:id` - Обновить отзыв
+- `DELETE /api/reviews/:id` - Удалить отзыв
+- `GET /api/health` - Проверка состояния сервера и БД
 
 ## Настройка
 
@@ -102,10 +184,18 @@ nronzhina_book/
 
 ## Технологии
 
+### Frontend
 - HTML5
 - CSS3 (Flexbox, Grid)
 - Vanilla JavaScript
 - Google Fonts (Playfair Display, Inter)
+
+### Backend
+- Python 3
+- FastAPI
+- SQLAlchemy
+- PostgreSQL
+- psycopg2-binary
 
 ## Браузерная поддержка
 

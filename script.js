@@ -257,9 +257,9 @@ class BooksCarousel {
 }
 
 // Инициализация карусели после загрузки DOM
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
     // Сначала загружаем данные, потом инициализируем карусель
-    loadDataFromStorage();
+    await loadDataFromStorage();
     // Небольшая задержка для обновления DOM
     setTimeout(() => {
         window.booksCarouselInstance = new BooksCarousel();
@@ -332,18 +332,13 @@ window.addEventListener('scroll', () => {
     lastScroll = currentScroll;
 });
 
-// Загрузка данных из localStorage
-function loadDataFromStorage() {
-    // Утилита для чтения из localStorage
-    function getStorage(key) {
-        const data = localStorage.getItem(key);
-        return data ? JSON.parse(data) : null;
-    }
-    
-    // Загрузка данных автора
-    const authorData = getStorage('author_data');
-    if (authorData) {
-        // Обновление hero секции
+// Загрузка данных с сервера
+async function loadDataFromStorage() {
+    try {
+        // Загрузка данных автора
+        const authorData = await AuthorAPI.get();
+        if (authorData) {
+            // Обновление hero секции
         const heroTitle = document.querySelector('.hero-title');
         const heroSubtitle = document.querySelector('.hero-subtitle');
         const heroDescription = document.querySelector('.hero-description');
@@ -401,9 +396,9 @@ function loadDataFromStorage() {
         }
     }
     
-    // Загрузка книг
-    const booksData = getStorage('books_data');
-    if (booksData && booksData.length > 0) {
+        // Загрузка книг
+        const booksData = await BooksAPI.getAll();
+        if (booksData && booksData.length > 0) {
         const booksTrack = document.querySelector('.books-track');
         if (booksTrack) {
             booksTrack.innerHTML = booksData.map(book => `
@@ -436,32 +431,35 @@ function loadDataFromStorage() {
                 }
             }, 100);
         }
-    }
-    
-    // Загрузка отзывов
-    const reviewsData = getStorage('reviews_data');
-    if (reviewsData && reviewsData.length > 0) {
-        const reviewsGrid = document.querySelector('.reviews-grid');
-        if (reviewsGrid) {
-            reviewsGrid.innerHTML = reviewsData.map(review => `
-                <div class="review-card">
-                    <div class="review-header">
-                        <div class="reviewer-avatar">
-                            <img src="${review.avatar || `https://via.placeholder.com/60x60/8B7355/FFFFFF?text=${review.name.charAt(0).toUpperCase()}`}" alt="${review.name}">
+        
+        // Загрузка отзывов
+        const reviewsData = await ReviewsAPI.getAll();
+        if (reviewsData && reviewsData.length > 0) {
+            const reviewsGrid = document.querySelector('.reviews-grid');
+            if (reviewsGrid) {
+                reviewsGrid.innerHTML = reviewsData.map(review => `
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="reviewer-avatar">
+                                <img src="${review.avatar || `https://via.placeholder.com/60x60/8B7355/FFFFFF?text=${review.name.charAt(0).toUpperCase()}`}" alt="${review.name}">
+                            </div>
+                            <div class="reviewer-info">
+                                <h4 class="reviewer-name">${review.name}</h4>
+                                <p class="reviewer-location">${review.location}</p>
+                            </div>
+                            <div class="review-rating">
+                                <span class="stars">${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}</span>
+                            </div>
                         </div>
-                        <div class="reviewer-info">
-                            <h4 class="reviewer-name">${review.name}</h4>
-                            <p class="reviewer-location">${review.location}</p>
-                        </div>
-                        <div class="review-rating">
-                            <span class="stars">${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}</span>
-                        </div>
+                        <p class="review-text">"${review.text}"</p>
+                        ${review.book ? `<p class="review-book">— О книге "${review.book}"</p>` : ''}
                     </div>
-                    <p class="review-text">"${review.text}"</p>
-                    ${review.book ? `<p class="review-book">— О книге "${review.book}"</p>` : ''}
-                </div>
-            `).join('');
+                `).join('');
+            }
         }
+    } catch (error) {
+        console.error('Ошибка загрузки данных с сервера:', error);
+        // Продолжаем работу с данными по умолчанию из HTML
     }
 }
 
